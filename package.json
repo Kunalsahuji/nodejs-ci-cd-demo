@@ -4,9 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "test": "node --test"
-  },
+  "start": "node index.js",
+  "test": "node --test",
+  "format": "prettier --write *.js",
+  "format:check": "prettier --check *.js"
+},
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
 }
