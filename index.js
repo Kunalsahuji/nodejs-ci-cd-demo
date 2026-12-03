@@ -10,4 +10,4 @@ if (require.main === module) {
   console.log("5 - 3 =", sub(5, 3));
 }
 
-module.exports = { add,sub };
+module.exports = { add, sub };
