@@ -16,7 +16,7 @@ function createServer() {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(
       JSON.stringify({
-        message: "CI?CD Node.js app is running!",
+        message: "CI/CD Node.js app is running!",
         sampleAdd: add(2, 3),
       }),
     );
