@@ -26,8 +26,6 @@ jobs:
       - name: Check code formatting
         run: npm run format:check
 
-      - name: Run application
-        run: npm start
 
       - name: Run tests
         run: npm test
