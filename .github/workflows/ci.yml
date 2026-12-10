@@ -1,4 +1,4 @@
-name: Node.js CI/CD
+name: CI
 
 on:
   push:
@@ -26,24 +26,5 @@ jobs:
       - name: Check code formatting
         run: npm run format:check
 
-
       - name: Run tests
         run: npm test
-
-  deploy:
-    needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    environment: production
-
-    steps:
-      - name: Deploy to production
-        env:
-          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
-        run: |
-          if [ -n "$DEPLOY_HOOK_URL" ]; then
-            echo "Triggering production deployment..."
-            curl -fsSL -X POST "$DEPLOY_HOOK_URL"
-          else
-            echo "DEPLOY_HOOK_URL secret not set yet — skipping live deploy (ready for Render/Railway/VPS)."
-          fi
